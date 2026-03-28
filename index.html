@@ -7,45 +7,132 @@
     <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
     <title>Formulario HTML5</title>
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      .payment-card {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .payment-card img {
+        filter: grayscale(100%);
+        opacity: 0.8;
+      }
+    </style>
+
+
   </head>
   <body class="p-3 m-0 border-0 bd-example m-0 border-0">
 
     <div class="container mt-5">
       <div class="card" >
-        
-        <h3 class="card-header">Payment form example</h3>
-        
-        <div class="card-body">
-          <div class="alert alert-danger" role="alert">
-            Some fields are missing!
-          </div>
-          <form class="row ">
-            <div class="col-md-5">
-              <label for="card#" class="form-label">Card #</label>
-              <input type="text" class="form-control" id="card#" placeholder="XXXXXXXXXXXXXXXX">
-            </div>
-            <div class="col-md-3">
-              <label for="CVC#" class="form-label">CVC #</label>
-              <input type="text" class="form-control" id="CVC#" placeholder="0000">
-            </div>
-            <div class="col-md-4">
-              <label for="amount" class="form-label">Amount</label>
-              <div class="input-group mb-3">
-                <span class="input-group-text">$</span>
-                <input type="text" class="form-control" id="amount" placeholder="Amount" aria-label="Username" aria-describedby="basic-addon1">
-              </div>
-          </div>
-          </form>
-          
-        </div>
-        
-          <div class="card-footer text-body-secondary">
-            <div class="d-flex justify-content-end gap-2">
-              <a href="#" class="btn btn-secondary">Cancel</a>        
-              <a href="#" class="btn btn-primary">Send</a>
-            </div>
-          </div>
 
+        <!-- Encabezado -->
+        <h3 class="card-header">Payment form example</h3>
+
+        <!-- Cuerpo -->
+        <div class="card-body">
+          <div class="alert alert-danger" role="alert"> <!-- Alerta -->
+            Some fields are missing!
+          </div>          
+
+          <form> <!-- Formulario -->
+             <!-- Primera fila del formulario  -->
+            <div class="row mb-3">
+              <div class="col-md-5">
+                <label for="cardNumber" class="form-label">Card #</label>
+                <input type="text" class="form-control" id="cardNumber" placeholder="XXXXXXXXXXXXXXXX">
+              </div>
+              <div class="col-md-3">
+                <label for="cvc" class="form-label">CVC #</label>
+                <input type="text" class="form-control" id="cvc" placeholder="0000">
+              </div>
+              <div class="col-md-4">
+                <label for="amount" class="form-label">Amount</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" id="amount" placeholder="Amount">
+                </div>
+              </div>
+            </div>
+            <!-- Segunda fila del formulario  -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="firstName">
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="lastName">
+              </div>
+            </div>
+             <!-- Tercera fila del formulario  -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="city" class="form-label">City</label>
+                <input type="text" class="form-control" id="city">
+              </div>
+              <div class="col-md-3">
+                <label for="state" class="form-label">State</label>
+                <select class="form-select" id="state" ></select>
+              </div>
+              <div class="col-md-3">
+                <label for="postalCode" class="form-label">Postal Code</label>
+                <input type="text" class="form-control" id="postalCode">
+              </div>
+            </div>
+            <!-- Cuarta fila del formulario  -->
+            <div class="row mb-3"> 
+              <div class="col-md-6">
+                <label for="paymentMethod" class="form-label d-block">We accept:</label>                
+                <div class="d-inline-flex align-items-center gap-3 flex-wrap bg-light p-2 rounded">                  
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="mastercard">
+                    <label class="form-check-label payment-card" for="mastercard">
+                      <img src="https://img.icons8.com/color/48/mastercard.png" alt="Mastercard" width="30">                    
+                    </label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="visa">
+                    <label class="form-check-label payment-card" for="visa">
+                      <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" width="30">                    
+                    </label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="dinersclub">
+                    <label class="form-check-label payment-card" for="dinersclub">
+                      <img src="https://img.icons8.com/color/48/diners-club.png" alt="Diners Club" width="30">                    
+                    </label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="amex">
+                    <label class="form-check-label payment-card" for="amex">
+                      <img src="https://img.icons8.com/color/48/amex.png" alt="American Express" width="30">                    
+                    </label>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message"></textarea>
+                <small class="text-muted">Add any notes here</small>
+              </div>
+            </div>
+          </form>       
+        </div>
+
+        <!-- Pie de Pagina y Botones -->
+        <div class="card-footer text-body-secondary">
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary">Cancel</button>        
+            <button type="button" class="btn btn-primary">Send</button>
+          </div>
+        </div>
       </div>
     </div>
   </body>
